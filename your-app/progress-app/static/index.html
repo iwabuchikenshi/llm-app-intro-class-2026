@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>制作の進捗アプリ</title>
+  <title>AI課題管理アプリ</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,15 +11,15 @@
 <main>
   <header>
     <p class="eyebrow">LLM APP INTRO / 2026</p>
-    <h1>制作の進捗アプリ</h1>
-    <p>LLMが必要な関数を選び、Pythonが進捗DBを読んだり書き換えたりして、その結果をもとにLLMが答えます。</p>
+    <h1>AI課題管理アプリ</h1>
+    <p>AIに話しかけるだけで、学校の課題を追加したり、未完了の課題を確認したり、完了状態を変更できます。</p>
   </header>
-  <p>質問とDBの結果を外部APIへ送信します。進捗のデータは架空です。</p>
+  <p>入力した質問とDBの結果を外部APIへ送信します。最初に登録される課題データは架空です。</p>
 
   <form id="question-form">
-    <label for="question">質問</label>
-    <textarea id="question" maxlength="500" required rows="3" placeholder="まだ終わっていない作業は？ / 「READMEを書く」を追加して / 4番を完了にして"></textarea>
-    <button id="send-button" type="submit">質問する</button>
+    <label for="question">課題について質問</label>
+    <textarea id="question" maxlength="500" required rows="3" placeholder="まだ終わっていない課題は？ / Javaの課題を追加して / id 3の課題を完了にして"></textarea>
+    <button id="send-button" type="submit">AIに送信</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
 
@@ -29,8 +29,8 @@
   </section>
 
   <section>
-    <h2>LLMが呼んだ関数とDBの結果</h2>
-    <p>LLMが選んだ関数と引数、Pythonが実行して得た結果です。回答と見比べてください。</p>
+    <h2>AIが行った操作と課題の情報</h2>
+    <p>AIが選んだ関数と、その結果を表示します。回答と見比べてください。</p>
     <div id="tool-results">-</div>
   </section>
 

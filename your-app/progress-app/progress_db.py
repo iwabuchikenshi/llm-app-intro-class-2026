@@ -1,3 +1,10 @@
+
+
+
+
+
+
+
 """Webアプリ制作の進捗をSQLiteに保存し、読み出す・追加する・完了フラグを変える。
 
 tasks テーブル
@@ -9,12 +16,11 @@ import sqlite3
 
 # 最初に入れておく架空の進捗。(id, やること, 完了フラグ)
 FIRST_TASKS = [
-    (1, '画面のHTMLとCSSを作る', 1),
-    (2, 'FastAPIで質問を受け取るAPIを作る', 1),
-    (3, 'SQLiteに資料を保存する', 1),
-    (4, 'Janomeでキーワード検索を作る', 0),
-    (5, '回答に資料IDを付ける', 0),
-    (6, 'GitHubにコミットしてURLを提出する', 0),
+    (1, 'Javaの演習問題', 0),
+    (2, 'データベースの課題', 0),
+    (3, '英語の課題', 1),
+    (4, 'Pythonの演習問題', 0),
+    (5, 'レポートの提出', 0),
 ]
 
 
@@ -113,3 +119,7 @@ def set_task_done(database, task_id, done):
     row = cursor.fetchone()
     conn.close()
     return [{'id': row[0], 'task': row[1], 'done': row[2] == 1}]
+
+
+
+
