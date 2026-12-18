@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from openai import APIError, APITimeoutError, RateLimitError
-from progress_db import init_db
+from progress_db import init_db, get_tasks
 from llm import ask_with_tools
 
 # ===== 設定 =====
@@ -56,6 +56,13 @@ def ask(request: Question):
         # エラーの全文には内部の情報が含まれることがあるので、画面には決まった文だけを返す。
         raise HTTPException(status_code=502, detail='API呼び出しに失敗しました。キー・モデル・利用枠を確認してください。')
     return result
+
+
+# ボタンから呼び出す、未完了の課題を取得するAPI（LLMは呼び出さない）。
+@app.get('/api/tasks/todo')
+def get_todo_tasks():
+    """SQLiteから未完了の課題だけを取得する。"""
+    return get_tasks(DATABASE, 'todo')
 
 
 # 画面（static/ のHTML・CSS・JavaScript）を配信する。APIの定義より後に書く。

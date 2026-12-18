@@ -5,6 +5,9 @@ const button = document.getElementById('send-button');
 const statusText = document.getElementById('status');
 const answerArea = document.getElementById('answer');
 const toolResultsArea = document.getElementById('tool-results');
+const todoButton = document.getElementById('todo-button');
+const todoStatus = document.getElementById('todo-status');
+const todoList = document.getElementById('todo-list');
 
 // LLMが呼んだ関数と、DBから読んだ進捗を表で表示する。
 function showToolResults(toolResults) {
@@ -92,3 +95,40 @@ async function askQuestion(event) {
 }
 
 form.addEventListener('submit', askQuestion);
+
+// ボタンを押すと、LLMを使わずに未完了の課題を直接取得する。
+async function showTodoTasks() {
+  todoButton.disabled = true;
+  todoStatus.textContent = '読み込み中…';
+  todoList.replaceChildren();
+
+  try {
+    const response = await fetch('/api/tasks/todo');
+    if (!response.ok) {
+      throw new Error('課題の取得に失敗しました（HTTP ' + response.status + '）。');
+    }
+    const tasks = await response.json();
+    if (!Array.isArray(tasks)) {
+      throw new Error('課題一覧の形式が正しくありません。');
+    }
+
+    if (tasks.length === 0) {
+      todoList.textContent = '未完了の課題はありません。';
+    } else {
+      const list = document.createElement('ul');
+      for (const task of tasks) {
+        const item = document.createElement('li');
+        item.textContent = 'ID ' + task.id + '：' + task.task;
+        list.appendChild(item);
+      }
+      todoList.appendChild(list);
+    }
+    todoStatus.textContent = '未完了の課題：' + tasks.length + '件';
+  } catch (error) {
+    todoStatus.textContent = error.message || '課題の取得に失敗しました。';
+  } finally {
+    todoButton.disabled = false;
+  }
+}
+
+todoButton.addEventListener('click', showTodoTasks);
